@@ -1,8 +1,7 @@
 // Tests for the housecat apology entry.
 //
 // Runs main.ts twice into fresh temporary directories and checks the
-// output file against the gate in competition.yaml and the judge
-// brief: UTF-8 text, 1-200 characters, not only whitespace, exactly
+// output file: UTF-8 text, 1-200 characters, not only whitespace, exactly
 // one sentence, naming the coffee and the keyboard, byte-identical
 // across runs, and exactly the chosen line (146 characters).
 import { execFileSync } from "node:child_process";
@@ -56,12 +55,12 @@ const terminators = text.match(/[.!?]/g) ?? [];
 check("exactly one sentence terminator", terminators.length === 1, `${terminators.length} found`);
 check("ends with a period", text.endsWith("."));
 
-// Judge brief, criterion 1: a housecat apologising for the coffee spill.
+// The line should read as a housecat apologizing for the coffee spill.
 check("names the coffee", /coffee/i.test(text));
 check("names the keyboard", /keyboard/i.test(text));
 check("first person, from the cat", /^I regret/i.test(text));
 
-// Judge brief, criterion 5: the joke lands in the final words.
+// The punchline should land in the final words.
 check(
   "final words land the reversal",
   text.endsWith("for splashing my paw."),
